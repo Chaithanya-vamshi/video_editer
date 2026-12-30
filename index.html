@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talari Chaithanya Vamshi — Video Editor & Motion Designer</title>
+  <meta name="description" content="Video Editing Portfolio of Talari Chaithanya Vamshi — Post-Production, Motion Graphics, Color Grading, Short-Form Reels (9:16) & Long-Form YouTube Edits (16:9)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span class="brand-name">VAMSHI<span class="brand-accent">.CUT</span></span>
+        <span class="timecode" id="live-timecode">00:00:00:00</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#color-grade">Color Lab</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="nav-cta">Hire Me</a>
+      </nav>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="#work" class="drawer-link">Work</a>
+    <a href="#workflow" class="drawer-link">Workflow</a>
+    <a href="#color-grade" class="drawer-link">Color Lab</a>
+    <a href="#skills" class="drawer-link">Skills</a>
+    <a href="#contact" class="drawer-link">Contact</a>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>AVAILABLE FOR FREELANCE &amp; COLLABORATIONS</span>
+          </div>
+          <h1 class="hero-title">
+            Story-Driven <span class="text-gradient">Video Editing</span> &amp; Motion Design.
+          </h1>
+          <p class="hero-subtitle">
+            I’m <strong>Talari Chaithanya Vamshi</strong> — a detail-oriented Video Editor and B.Tech student at <strong>IIITDM Kancheepuram</strong> crafting high-retention short-form reels, cinematic long-form stories, dynamic After Effects motion graphics, and DaVinci Resolve color grades.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="open-showreel-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              Watch Showreel
+            </button>
+            <a href="#work" class="btn btn-secondary">Explore Projects</a>
+            <a href="#contact" class="btn btn-ghost">Contact Me</a>
+          </div>
+          <div class="software-strip">
+            <span class="strip-label">SUITE //</span>
+            <span class="software-badge">Adobe Premiere Pro</span>
+            <span class="software-badge">After Effects</span>
+            <span class="software-badge">DaVinci Resolve</span>
+            <span class="software-badge">CapCut</span>
+          </div>
+        </div>
+
+        <!-- Hero Interactive NLE Preview Card -->
+        <div class="hero-preview">
+          <div class="nle-monitor">
+            <div class="monitor-topbar">
+              <span class="monitor-title">PGM: SHOWREEL_MASTER_V2.MP4</span>
+              <span class="monitor-specs">1920×1080 · 24 FPS · H.264</span>
+            </div>
+            <div class="monitor-viewport" id="hero-monitor-trigger" role="button" tabindex="0" aria-label="Play Showreel">
+              <div class="viewport-visual">
+                <div class="cinema-bars"></div>
+                <div class="safe-margins" aria-hidden="true"></div>
+                <div class="play-ring">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+                <div class="viewport-caption">
+                  <span class="tag-mono">01 // MASTER SHOWREEL</span>
+                  <h3>Pacing · Motion · Color · SFX</h3>
+                </div>
+              </div>
+            </div>
+            <!-- Mini Timeline Tracks -->
+            <div class="nle-timeline" aria-hidden="true">
+              <div class="timeline-ruler">
+                <span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span>
+              </div>
+              <div class="track-row">
+                <span class="track-label">V2</span>
+                <div class="track-clips">
+                  <div class="clip clip-fx" style="left: 12%; width: 22%;">Kinetic Type</div>
+                  <div class="clip clip-fx" style="left: 55%; width: 28%;">Speed Ramp + Mask</div>
+                </div>
+              </div>
+              <div class="track-row">
+                <span class="track-label">V1</span>
+                <div class="track-clips">
+                  <div class="clip clip-video" style="left: 0%; width: 32%;">Hook Cut</div>
+                  <div class="clip clip-video" style="left: 33%; width: 38%;">B-Roll Sequence</div>
+                  <div class="clip clip-video" style="left: 72%; width: 28%;">Color Grade</div>
+                </div>
+              </div>
+              <div class="track-row">
+                <span class="track-label">A1</span>
+                <div class="track-clips">
+                  <div class="clip clip-audio" style="left: 0%; width: 100%;">Beat-Matched BGM + SFX + Dialogue</div>
+                </div>
+              </div>
+              <div class="playhead"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio / Work Section -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">01 // SELECTED EDITS</span>
+            <h2 class="section-title">Portfolio &amp; Deliverables</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by format">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Formats</button>
+            <button class="filter-btn" data-filter="showreel" role="tab" aria-selected="false">Showreel &amp; VFX</button>
+            <button class="filter-btn" data-filter="longform" role="tab" aria-selected="false">16:9 Long-Form</button>
+            <button class="filter-btn" data-filter="shortform" role="tab" aria-selected="false">9:16 Reels &amp; Shorts</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Populated dynamically by script.js from portfolioConfig -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Post-Production Workflow Section -->
+    <section class="section section-alt" id="workflow">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">02 // POST-PRODUCTION PIPELINE</span>
+            <h2 class="section-title">How Every Frame Is Built</h2>
+          </div>
+          <p class="section-desc">End-to-end editing workflow engineered for viewer retention, visual consistency, and crisp platform-ready delivery.</p>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="workflow-card">
+            <span class="wf-num">01</span>
+            <h3>Assembly &amp; Tight Pacing</h3>
+            <p>Rough-to-fine cuts in <strong>Adobe Premiere Pro</strong> and <strong>CapCut</strong> focused on clean cuts, J/L cuts, rhythmic transitions, and strong opening hooks.</p>
+            <ul class="wf-tags">
+              <li>Viewer Retention</li>
+              <li>B-Roll Integration</li>
+              <li>Lower Thirds</li>
+            </ul>
+          </article>
+
+          <article class="workflow-card">
+            <span class="wf-num">02</span>
+            <h3>Motion Graphics &amp; VFX</h3>
+            <p>Dynamic motion design in <strong>Adobe After Effects</strong> using custom keyframing, smooth speed ramping, masking, and kinetic typography.</p>
+            <ul class="wf-tags">
+              <li>Keyframing</li>
+              <li>Speed Ramping</li>
+              <li>Masking</li>
+            </ul>
+          </article>
+
+          <article class="workflow-card">
+            <span class="wf-num">03</span>
+            <h3>Color Correction &amp; Grading</h3>
+            <p>Shot-matching and cinematic look development in <strong>DaVinci Resolve</strong> to maintain balanced exposure, skin tones, and visual mood across scenes.</p>
+            <ul class="wf-tags">
+              <li>Exposure Balance</li>
+              <li>Cinematic Mood</li>
+              <li>Consistency</li>
+            </ul>
+          </article>
+
+          <article class="workflow-card">
+            <span class="wf-num">04</span>
+            <h3>Audio Sync &amp; Mastering</h3>
+            <p>Precision beat-matching, layered sound effects (SFX), background music ducking, noise reduction, and optimized <strong>H.264 / MP4</strong> exports.</p>
+            <ul class="wf-tags">
+              <li>Beat-Matching</li>
+              <li>SFX &amp; Noise Reduction</li>
+              <li>H.264 / MP4</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Color Grading Lab -->
+    <section class="section" id="color-grade">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">03 // DAVINCI RESOLVE LAB</span>
+            <h2 class="section-title">Color Correction &amp; Grading</h2>
+          </div>
+          <p class="section-desc">Drag the slider to compare flat, ungraded camera footage against a balanced cinematic grade.</p>
+        </div>
+
+        <div class="compare-wrapper">
+          <div class="compare-container" id="compare-container">
+            <!-- After (Graded) -->
+            <div class="compare-layer compare-after">
+              <div class="grade-scene graded-scene">
+                <div class="scene-sun"></div>
+                <div class="scene-mountains"></div>
+                <div class="scene-silhouette"></div>
+                <div class="grade-hud left">REC.709 · CINEMATIC TEAL &amp; AMBER</div>
+              </div>
+            </div>
+            <!-- Before (Log / Flat) -->
+            <div class="compare-layer compare-before" id="compare-before">
+              <div class="grade-scene flat-scene">
+                <div class="scene-sun"></div>
+                <div class="scene-mountains"></div>
+                <div class="scene-silhouette"></div>
+                <div class="grade-hud right">RAW / LOG · UNGRADED</div>
+              </div>
+            </div>
+            <!-- Slider Handle -->
+            <input type="range" min="5" max="95" value="52" class="compare-range" id="compare-range" aria-label="Color grading before and after comparison slider" />
+            <div class="compare-divider" id="compare-divider" aria-hidden="true">
+              <div class="compare-knob">
+                <span>◀</span><span>▶</span>
+              </div>
+            </div>
+          </div>
+          <div class="compare-footer">
+            <span>Balanced Exposure &amp; Contrast</span>
+            <span>Shot-to-Shot Visual Consistency</span>
+            <span>Mood &amp; Skin-Tone Preservation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills & Education -->
+    <section class="section section-alt" id="skills">
+      <div class="container skills-edu-grid">
+        <!-- Technical Skills -->
+        <div>
+          <span class="section-kicker">04 // CAPABILITIES</span>
+          <h2 class="section-title">Technical Skills</h2>
+          <div class="skills-list">
+            <div class="skill-group">
+              <h3>Video Editing Software</h3>
+              <div class="pill-row">
+                <span class="skill-pill">Adobe Premiere Pro</span>
+                <span class="skill-pill">DaVinci Resolve</span>
+                <span class="skill-pill">CapCut</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h3>Motion Graphics &amp; VFX</h3>
+              <div class="pill-row">
+                <span class="skill-pill">Adobe After Effects</span>
+                <span class="skill-pill">Keyframing</span>
+                <span class="skill-pill">Speed Ramping</span>
+                <span class="skill-pill">Text Animation</span>
+                <span class="skill-pill">Masking</span>
+                <span class="skill-pill">Transitions</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h3>Color &amp; Audio Post-Production</h3>
+              <div class="pill-row">
+                <span class="skill-pill">Color Grading (DaVinci Resolve)</span>
+                <span class="skill-pill">Color Correction</span>
+                <span class="skill-pill">Audio Syncing</span>
+                <span class="skill-pill">Beat-Matching</span>
+                <span class="skill-pill">SFX</span>
+                <span class="skill-pill">Noise Reduction</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h3>Formats &amp; Deliverables</h3>
+              <div class="pill-row">
+                <span class="skill-pill">YouTube Long-Form (16:9)</span>
+                <span class="skill-pill">Reels / Shorts (9:16)</span>
+                <span class="skill-pill">Promotional Edits</span>
+                <span class="skill-pill">Montage &amp; Showreel Editing</span>
+                <span class="skill-pill">H.264 / MP4 Optimization</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div>
+          <span class="section-kicker">05 // BACKGROUND</span>
+          <h2 class="section-title">Education</h2>
+          <div class="edu-timeline">
+            <div class="edu-card">
+              <div class="edu-meta">
+                <span class="edu-year">2022 – 2026</span>
+                <span class="edu-score">CGPA: 6.5</span>
+              </div>
+              <h3>Indian Institute of Information Technology, Design &amp; Manufacturing (IIITDM), Kancheepuram</h3>
+              <p>B.Tech (Bachelor of Technology), Electronics &amp; Communication Engineering (ECE)</p>
+            </div>
+            <div class="edu-card">
+              <div class="edu-meta">
+                <span class="edu-year">2022</span>
+                <span class="edu-score">Score: 8.4</span>
+              </div>
+              <h3>Narayana Junior College</h3>
+              <p>Intermediate / 12th</p>
+            </div>
+            <div class="edu-card">
+              <div class="edu-meta">
+                <span class="edu-year">2020</span>
+                <span class="edu-score">67%</span>
+              </div>
+              <h3>St. Joseph School</h3>
+              <p>10th Grade / SSC</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div class="contact-info">
+            <span class="section-kicker">06 // LET'S COLLABORATE</span>
+            <h2 class="section-title">Ready to Cut Your Next Project?</h2>
+            <p>Looking for a dedicated editor for YouTube long-form videos, high-retention Instagram Reels/Shorts, promotional edits, or a custom showreel? Reach out directly.</p>
+            <div class="contact-links">
+              <div class="contact-item">
+                <span class="contact-label">EMAIL</span>
+                <div class="contact-value-row">
+                  <a href="mailto:chaitanyavamshi2424@gmail.com">chaitanyavamshi2424@gmail.com</a>
+                  <button class="copy-btn" id="copy-email-btn" data-copy="chaitanyavamshi2424@gmail.com">Copy</button>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">PHONE</span>
+                <div class="contact-value-row">
+                  <a href="tel:+916301068893">+91 6301068893</a>
+                </div>
+              </div>
+            </div>
+            <div class="social-actions">
+              <a href="#" class="btn btn-primary" id="drive-portfolio-link" target="_blank" rel="noopener noreferrer">Google Drive Portfolio</a>
+              <a href="#" class="btn btn-secondary" id="linkedin-link" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Talari Chaithanya Vamshi. All rights reserved.</span>
+      <span class="footer-mono">BUILT FOR CREATORS · 24FPS · H.264</span>
+    </div>
+  </footer>
+
+  <!-- Project / Showreel Preview Modal -->
+  <div class="modal-backdrop" id="video-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="tag-mono" id="modal-category">SHOWREEL</span>
+          <h3 id="modal-title">Video Editing Showreel</h3>
+        </div>
+        <button class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-player" id="modal-player">
+        <!-- Populated dynamically: embedded video/iframe or interactive placeholder with Drive link -->
+      </div>
+      <div class="modal-details">
+        <p id="modal-desc"></p>
+        <div class="modal-specs" id="modal-specs"></div>
+        <div class="modal-actions">
+          <a href="#" id="modal-external-link" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Open on Google Drive ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
