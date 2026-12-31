@@ -66,6 +66,30 @@ const portfolioConfig = {
 };
 
 // ============================================================
+// GALLERIES & PHOTOGRAPHY CONFIGURATION
+// ============================================================
+const galleries = {
+  "mad-808": [
+    { src: "assets/mad_808_shortfilm/poster.jpeg", caption: "MAD × 808 — Official Poster (In Cinemas 20.10.2024)" },
+    { src: "assets/mad_808_shortfilm/credits-poster.jpeg", caption: "MAD × 808 — Credits Poster (Team Skibidi Squad)" },
+    { src: "assets/mad_808_shortfilm/award-stage.jpeg", caption: "MAD × 808 — 1st Prize Trophy Ceremony on Stage" },
+    { src: "assets/mad_808_shortfilm/award-team.jpeg", caption: "MAD × 808 — Team Celebration with 1st Prize Trophy" }
+  ],
+  destiny: [
+    { src: "assets/destiny_short_film/poster.jpeg", caption: "The Destiny — Official Poster (Yash & Billa · Skibidi Squad)" },
+    { src: "assets/destiny_short_film/winners-banner.jpeg", caption: "Hyperlink Odyssey Winners — 1st Paradise · 2nd Godsay · 3rd Destiny" },
+    { src: "assets/destiny_short_film/event-info.jpeg", caption: "Samgatha × Vashisht — @cinematicsclubiiitdm Official Announcement" }
+  ],
+  photography: Array.from({ length: 17 }, (_, i) => {
+    const num = String(i + 1).padStart(2, "0");
+    return {
+      src: `assets/photography/photo-${num}.jpeg`,
+      caption: `Photography — Frame ${num} / 17`
+    };
+  })
+};
+
+// ============================================================
 // DOM INITIALIZATION
 // ============================================================
 document.addEventListener("DOMContentLoaded", () => {
@@ -74,6 +98,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initLinks();
   renderProjects("all");
   initFilterTabs();
+  renderPhotographyGrid();
+  initLightbox();
   initColorCompareSlider();
   initCopyEmail();
   initModal();
@@ -282,4 +308,94 @@ function openProjectModal(projectId) {
 
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
+}
+
+// ============================================================
+// PHOTOGRAPHY MASONRY & IMAGE LIGHTBOX
+// ============================================================
+function renderPhotographyGrid() {
+  const grid = document.getElementById("photography-grid");
+  if (!grid) return;
+
+  grid.innerHTML = galleries.photography
+    .map(
+      (item, index) => `
+        <button
+          type="button"
+          class="photo-item lightbox-trigger"
+          data-gallery="photography"
+          data-index="${index}"
+          aria-label="Open ${item.caption}"
+        >
+          <img src="${item.src}" alt="${item.caption}" loading="lazy" />
+        </button>
+      `
+    )
+    .join("");
+}
+
+function initLightbox() {
+  const modal = document.getElementById("lightbox-modal");
+  const img = document.getElementById("lightbox-img");
+  const caption = document.getElementById("lightbox-caption");
+  const closeBtn = document.getElementById("lightbox-close");
+  const prevBtn = document.getElementById("lightbox-prev");
+  const nextBtn = document.getElementById("lightbox-next");
+  if (!modal || !img || !caption || !closeBtn || !prevBtn || !nextBtn) return;
+
+  let activeGallery = [];
+  let activeIndex = 0;
+
+  const render = () => {
+    const entry = activeGallery[activeIndex];
+    if (!entry) return;
+    img.src = entry.src;
+    img.alt = entry.caption;
+    caption.textContent = `${entry.caption}  (${activeIndex + 1} / ${activeGallery.length})`;
+  };
+
+  const open = (galleryKey, index) => {
+    const items = galleries[galleryKey];
+    if (!items || !items.length) return;
+    activeGallery = items;
+    activeIndex = Number(index) || 0;
+    render();
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  };
+
+  const close = () => {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    img.src = "";
+  };
+
+  const step = (delta) => {
+    if (!activeGallery.length) return;
+    activeIndex = (activeIndex + delta + activeGallery.length) % activeGallery.length;
+    render();
+  };
+
+  document.addEventListener("click", (e) => {
+    const trigger = e.target.closest(".lightbox-trigger");
+    if (!trigger) return;
+    open(trigger.dataset.gallery, trigger.dataset.index);
+  });
+
+  closeBtn.addEventListener("click", close);
+  prevBtn.addEventListener("click", () => step(-1));
+  nextBtn.addEventListener("click", () => step(1));
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) close();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
 }

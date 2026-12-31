@@ -1111,11 +1111,402 @@ a {
   gap: 8px;
 }
 
+/* ============================================================
+   SHORT FILMS & FESTIVAL AWARDS
+   ============================================================ */
+.films-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.film-showcase {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.film-top {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.film-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.award-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 7px 14px;
+  border-radius: 999px;
+}
+
+.award-gold {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+}
+
+.award-bronze {
+  background: rgba(234, 88, 12, 0.16);
+  border: 1px solid rgba(249, 115, 22, 0.45);
+  color: #fdba74;
+}
+
+.film-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  line-height: 1.1;
+}
+
+.film-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.film-summary {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  max-width: 60ch;
+}
+
+.film-summary strong {
+  color: var(--text);
+}
+
+.film-credits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.credit-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.credit-role {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.credit-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--text);
+}
+
+.event-announcement {
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.92rem;
+  color: #e5e7eb;
+  line-height: 1.55;
+}
+
+.announcement-source {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.winners-inline strong {
+  color: #fde68a;
+}
+
+.film-poster-wrap {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #09090c;
+  cursor: zoom-in;
+}
+
+.film-poster {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.film-poster-wrap:hover .film-poster {
+  transform: scale(1.03);
+}
+
+.film-subhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.subhead-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.film-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.film-photo-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.media-tile {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b0b10;
+  padding: 0;
+  cursor: zoom-in;
+  aspect-ratio: 4 / 3;
+  transition: var(--transition);
+}
+
+.media-tile:hover {
+  border-color: rgba(245, 158, 11, 0.55);
+  transform: translateY(-2px);
+}
+
+.media-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.media-tile:hover img {
+  transform: scale(1.04);
+}
+
+.tile-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 10px 8px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #f4f4f6;
+  text-align: left;
+}
+
+.film-video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.video-tile {
+  background: #0b0b10;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.video-tile video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  display: block;
+}
+
+.video-caption {
+  padding: 9px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+/* ============================================================
+   PHOTOGRAPHY MASONRY GALLERY
+   ============================================================ */
+.photo-masonry {
+  columns: 4;
+  column-gap: 14px;
+}
+
+.photo-item {
+  break-inside: avoid;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: zoom-in;
+  display: block;
+  width: 100%;
+  padding: 0;
+  position: relative;
+  transition: var(--transition);
+}
+
+.photo-item:hover {
+  border-color: rgba(245, 158, 11, 0.55);
+  transform: translateY(-2px);
+}
+
+.photo-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.photo-item:hover img {
+  transform: scale(1.03);
+}
+
+/* ============================================================
+   IMAGE LIGHTBOX MODAL
+   ============================================================ */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 5, 8, 0.94);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 300;
+}
+
+.lightbox-backdrop.open {
+  display: flex;
+}
+
+.lightbox-figure {
+  max-width: min(92vw, 1100px);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox-figure img {
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+  object-fit: contain;
+}
+
+.lightbox-figure figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  position: fixed;
+  background: rgba(22, 22, 29, 0.85);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: var(--transition);
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  background: var(--accent);
+  color: #09090c;
+  border-color: var(--accent);
+}
+
+.lightbox-close {
+  top: 20px;
+  right: 20px;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+.lightbox-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 54px;
+  border-radius: 10px;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+
 /* Responsive */
+@media (max-width: 1024px) {
+  .photo-masonry {
+    columns: 3;
+  }
+}
+
 @media (max-width: 900px) {
   .hero-grid,
-  .skills-edu-grid {
+  .skills-edu-grid,
+  .film-top {
     grid-template-columns: 1fr;
+  }
+
+  .film-photo-grid,
+  .film-photo-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .nav-links {
@@ -1129,4 +1520,28 @@ a {
   .contact-box {
     padding: 26px;
   }
+
+  .film-showcase {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .photo-masonry {
+    columns: 2;
+    column-gap: 10px;
+  }
+
+  .photo-item {
+    margin-bottom: 10px;
+  }
+
+  .lightbox-nav {
+    width: 36px;
+    height: 44px;
+    font-size: 1.4rem;
+  }
+
+  .lightbox-prev { left: 10px; }
+  .lightbox-next { right: 10px; }
 }
