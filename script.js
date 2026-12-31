@@ -21,6 +21,21 @@ const portfolioConfig = {
       driveUrl: "https://drive.google.com/file/d/1GXFXOzYydQZ-9wGmHQLBqOkfbhBzh5qh/view?usp=drive_link"
     },
     {
+      id: "insta-last-2023-reel",
+      category: "shortform",
+      aspect: "9:16",
+      formatLabel: "INSTA REEL · 2023",
+      title: "INSTA Last 2023 Reel",
+      meta: "Cinematography & Editing · Chaithanya Vamsi",
+      description:
+        "2023 year-end Instagram Reel crafted with dynamic pacing, beat-matched cuts, cinematic color grading, and smooth transitions.",
+      tags: ["Instagram Reel", "2023 Recap", "Beat-Matching", "Color Grading"],
+      specs: ["Vertical Reel (MP4)", "H.264 Web Optimized", "18 Seconds", "Cinematography & Editing"],
+      localVideo: "assets/reels/insta-last-2023-reel.mp4",
+      videoUrl: "",
+      driveUrl: ""
+    },
+    {
       id: "short-form-reels",
       category: "shortform",
       aspect: "9:16",
@@ -76,7 +91,7 @@ const galleries = {
     { src: "assets/mad_808_shortfilm/award-team.jpeg", caption: "MAD × 808 — Team Celebration with 1st Prize Trophy" }
   ],
   destiny: [
-    { src: "assets/destiny_short_film/poster.jpeg", caption: "The Destiny — Official Poster (Yash & Billa · Skibidi Squad)" },
+    { src: "assets/destiny_short_film/poster.jpeg", caption: "The Destiny — Official Poster (Cinematography & Editing: Chaithanya Vamsi)" },
     { src: "assets/destiny_short_film/winners-banner.jpeg", caption: "Hyperlink Odyssey Winners — 1st Paradise · 2nd Godsay · 3rd Destiny" },
     { src: "assets/destiny_short_film/event-info.jpeg", caption: "Samgatha × Vashisht — @cinematicsclubiiitdm Official Announcement" }
   ],
@@ -158,7 +173,9 @@ function renderProjects(filter) {
   grid.innerHTML = items
     .map((project) => {
       const isVertical = project.aspect === "9:16";
-      const thumbInner = isVertical
+      const thumbInner = project.localVideo
+        ? `<video class="card-thumb-video" src="${project.localVideo}" muted playsinline preload="metadata"></video><div class="card-play">${playIconSvg()}</div>`
+        : isVertical
         ? `<div class="vertical-frame"><div class="card-play">${playIconSvg()}</div></div>`
         : `<div class="card-play">${playIconSvg()}</div>`;
 
@@ -292,10 +309,15 @@ function openProjectModal(projectId) {
   document.getElementById("modal-specs").innerHTML = project.specs
     .map((s) => `<span class="skill-pill">${s}</span>`)
     .join("");
-  document.getElementById("modal-external-link").href = project.driveUrl || portfolioConfig.googleDrivePortfolioUrl;
-
-  if (project.videoUrl) {
+  const externalLink = document.getElementById("modal-external-link");
+  if (project.localVideo) {
+    player.innerHTML = `<video src="${project.localVideo}" controls autoplay playsinline></video>`;
+    externalLink.textContent = "Open Video File ↗";
+    externalLink.href = project.localVideo;
+  } else if (project.videoUrl) {
     player.innerHTML = `<iframe src="${project.videoUrl}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+    externalLink.textContent = "Open on Google Drive ↗";
+    externalLink.href = project.driveUrl || portfolioConfig.googleDrivePortfolioUrl;
   } else {
     player.innerHTML = `
       <div class="modal-placeholder">
@@ -304,6 +326,8 @@ function openProjectModal(projectId) {
         <p>Click "Open on Google Drive" below to view the full edit, or paste a Google Drive / YouTube embed URL in <code>script.js</code> under <code>videoUrl</code>.</p>
       </div>
     `;
+    externalLink.textContent = "Open on Google Drive ↗";
+    externalLink.href = project.driveUrl || portfolioConfig.googleDrivePortfolioUrl;
   }
 
   modal.classList.add("open");
